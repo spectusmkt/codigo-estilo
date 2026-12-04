@@ -56,3 +56,38 @@
     });
   }
 })();
+
+// Carrossel de depoimentos: setas, pontos e arraste no celular.
+document.querySelectorAll("[data-carrossel]").forEach(function (c) {
+  var trilho = c.querySelector(".trilho");
+  var cards = Array.prototype.slice.call(trilho.children);
+  var pontos = c.querySelector("[data-pontos]");
+  cards.forEach(function (card, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", "Depoimento " + (i + 1));
+    b.addEventListener("click", function () { ir(i); });
+    pontos.appendChild(b);
+  });
+  function atual() {
+    var meio = trilho.scrollLeft + trilho.clientWidth / 2, melhor = 0, dist = Infinity;
+    cards.forEach(function (card, i) {
+      var d = Math.abs(card.offsetLeft - trilho.offsetLeft + card.offsetWidth / 2 - meio);
+      if (d < dist) { dist = d; melhor = i; }
+    });
+    return melhor;
+  }
+  function ir(i) {
+    i = (i + cards.length) % cards.length;
+    var card = cards[i];
+    trilho.scrollTo({ left: card.offsetLeft - trilho.offsetLeft - (trilho.clientWidth - card.offsetWidth) / 2 });
+  }
+  function marcar() {
+    var a = atual();
+    Array.prototype.forEach.call(pontos.children, function (p, i) { p.classList.toggle("ativo", i === a); });
+  }
+  c.querySelector("[data-anterior]").addEventListener("click", function () { ir(atual() - 1); });
+  c.querySelector("[data-proximo]").addEventListener("click", function () { ir(atual() + 1); });
+  trilho.addEventListener("scroll", function () { window.requestAnimationFrame(marcar); }, { passive: true });
+  marcar();
+});
