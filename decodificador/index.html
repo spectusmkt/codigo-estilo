@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decodificador de Estilo · Código de Estilo</title>
+  <meta name="description" content="Descubra o seu estilo predominante e os seus dois estilos secundários.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3A1A27">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #3A1A27; --plum: #6E334B; --gold: #CBA86B; --mist: #FAF3F3; --line: #EEDFE2;
+      --ink: #2A1F23; --muted: #6B5A60; --on-night-muted: #D9C3CB; --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: Poppins, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--mist); line-height: 1.6; }
+    button { font: inherit; color: inherit; }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+    [hidden] { display: none !important; }
+
+    /* Logo: "de Estilo" encaixado sob "Código" (mesmo do site) */
+    .logo { display: inline-flex; flex-direction: column; align-items: flex-start; font-size: 34px; }
+    .logo p { margin: 0; white-space: nowrap; }
+    .logo .logo-nome { font-weight: 800; font-size: 1em; line-height: 1; letter-spacing: -.04em; color: var(--mist); }
+    .logo-nome svg { display: inline-block; height: .76em; width: auto; vertical-align: baseline; margin: 0 .02em; overflow: visible; }
+    .logo .logo-sub { margin: -.397em 0 0 .14em; font-weight: 600; font-size: .295em; line-height: 1; letter-spacing: .285em; text-transform: uppercase; color: var(--gold); }
+
+    /* Abertura */
+    .abertura { min-height: 100vh; min-height: 100svh; background: var(--night); color: var(--mist); display: flex; flex-direction: column; }
+    .abertura .wrap { flex: 1; display: flex; flex-direction: column; padding-top: 36px; padding-bottom: 36px; }
+    .kicker { margin: 0; font-size: .78rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+    .abertura h1 { margin: 44px 0 14px; font-size: clamp(2.1rem, 8vw, 3rem); font-weight: 800; line-height: 1.05; letter-spacing: -.035em; }
+    .abertura h1 span { color: var(--gold); }
+    .abertura .lead { margin: 0 0 26px; color: var(--on-night-muted); font-size: 1.02rem; }
+    .regras { list-style: none; margin: 0 0 34px; padding: 0; display: grid; gap: 12px; }
+    .regras li { display: flex; gap: 12px; align-items: flex-start; font-size: .97rem; }
+    .regras svg { flex: 0 0 22px; margin-top: 3px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 30px; border: 0; border-radius: 999px; background: var(--gold); color: var(--night); font-size: 1.05rem; font-weight: 700; cursor: pointer; text-decoration: none; transition: transform .15s ease, background .15s ease; }
+    .btn:hover { background: #D6B77F; }
+    .btn:active { transform: scale(.98); }
+    .btn-escuro { background: var(--night); color: var(--mist); }
+    .btn-escuro:hover { background: var(--plum); }
+    .btn-linha { background: transparent; color: var(--plum); border: 2px solid var(--plum); }
+    .btn-linha:hover { background: var(--plum); color: var(--mist); }
+    .abertura .btn { align-self: stretch; margin-top: auto; }
+    .retomar { margin-top: 14px; align-self: center; background: none; border: 0; color: var(--on-night-muted); text-decoration: underline; cursor: pointer; padding: 10px; }
+
+    /* Perguntas */
+    .topo { position: sticky; top: 0; z-index: 2; background: var(--night); color: var(--mist); }
+    .topo .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+    .topo .logo { font-size: 22px; }
+    .contador { font-size: .82rem; color: var(--on-night-muted); white-space: nowrap; }
+    .barra { height: 5px; background: rgba(255,255,255,.12); }
+    .barra span { display: block; height: 100%; width: 0; background: var(--gold); transition: width .3s ease; }
+    .pergunta { padding-top: 28px; padding-bottom: 40px; }
+    .tema { margin: 0 0 6px; font-size: .78rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--plum); }
+    .pergunta h2 { margin: 0 0 6px; font-size: clamp(1.45rem, 5.6vw, 1.9rem); font-weight: 800; line-height: 1.15; letter-spacing: -.025em; color: var(--night); }
+    .dica { margin: 0 0 20px; font-size: .9rem; color: var(--muted); }
+    .opcoes { display: grid; gap: 10px; }
+    .opcao { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 14px 16px; text-align: left; background: var(--white); border: 2px solid var(--line); border-radius: 14px; cursor: pointer; font-size: .98rem; line-height: 1.4; transition: border-color .15s ease, background .15s ease, transform .1s ease; }
+    .opcao:hover { border-color: #D9C3CB; }
+    .opcao:active { transform: scale(.99); }
+    .opcao .marca { flex: 0 0 24px; height: 24px; border-radius: 50%; border: 2px solid #D9C3CB; display: flex; align-items: center; justify-content: center; }
+    .opcao[aria-pressed="true"] { border-color: var(--plum); background: #F6ECEF; }
+    .opcao[aria-pressed="true"] .marca { border-color: var(--plum); background: var(--plum); }
+    .opcao[aria-pressed="true"] .marca::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mist); }
+    .navega { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; }
+    .voltar { background: none; border: 0; color: var(--plum); font-weight: 600; cursor: pointer; padding: 12px 4px; min-height: 44px; }
+    .voltar:disabled { opacity: .35; cursor: default; }
+    .seguir { min-height: 48px; padding: 0 24px; font-size: .95rem; }
+
+    /* Resultado */
+    .res-topo { background: var(--night); color: var(--mist); padding: 36px 0 44px; }
+    .res-topo h1 { margin: 26px 0 6px; font-size: clamp(1.1rem, 4.4vw, 1.3rem); font-weight: 600; color: var(--on-night-muted); }
+    .res-topo .predominante { margin: 0; font-size: clamp(2.6rem, 11vw, 3.6rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+    .res-topo .apelido { margin: 8px 0 0; color: var(--gold); font-weight: 600; }
+    .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+    .trio div { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 12px 10px; min-width: 0; }
+    .trio small { display: block; font-size: .6rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+    .trio strong { display: block; margin-top: 4px; font-size: 1rem; line-height: 1.2; }
+    .bloco { padding: 34px 0 6px; }
+    .bloco h2 { margin: 0 0 8px; font-size: 1.45rem; font-weight: 800; line-height: 1.15; letter-spacing: -.025em; color: var(--night); }
+    .bloco > .wrap > p { margin: 0 0 18px; color: var(--muted); }
+    .grafico { display: grid; gap: 10px; }
+    .linha-g { display: grid; grid-template-columns: 108px 1fr 30px; align-items: center; gap: 10px; font-size: .9rem; }
+    .linha-g .trilho { height: 12px; border-radius: 6px; background: var(--line); overflow: hidden; }
+    .linha-g .trilho span { display: block; height: 100%; border-radius: 6px; background: #D9C3CB; }
+    .linha-g.top .trilho span { background: var(--plum); }
+    .linha-g.top1 .trilho span { background: var(--night); }
+    .linha-g b { text-align: right; color: var(--night); }
+    .formula { background: var(--night); color: var(--mist); border-radius: 18px; padding: 22px; display: grid; gap: 14px; }
+    .formula .passo { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
+    .formula .num { width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: var(--night); display: flex; align-items: center; justify-content: center; font-weight: 800; }
+    .formula h3 { margin: 0; font-size: 1.02rem; }
+    .formula p { margin: 2px 0 0; font-size: .92rem; color: var(--on-night-muted); }
+    .estilo { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin-bottom: 14px; }
+    .estilo .rotulo { margin: 0; font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--plum); }
+    .estilo h3 { margin: 4px 0 10px; font-size: 1.5rem; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; color: var(--night); }
+    .estilo p { margin: 0 0 12px; }
+    .estilo dl { margin: 14px 0; display: grid; gap: 10px; }
+    .estilo dt { font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--plum); }
+    .estilo dd { margin: 2px 0 0; font-size: .95rem; }
+    .atencao { background: var(--mist); border-radius: 12px; padding: 14px 16px; font-size: .93rem; }
+    .atencao strong { color: var(--plum); }
+    .acoes { display: grid; gap: 12px; padding-top: 26px; padding-bottom: 48px; }
+    .aviso { margin: 0; text-align: center; font-size: .85rem; color: var(--muted); }
+    .rodape { background: var(--night); color: var(--on-night-muted); text-align: center; font-size: .8rem; padding: 26px 20px 34px; }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    @media print {
+      .topo, .acoes, .rodape, .abertura, .navega { display: none !important; }
+      .res-topo, .formula { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .estilo { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ABERTURA -->
+  <section class="abertura" id="tela-abertura">
+    <div class="wrap">
+      <div class="logo" role="img" aria-label="Código de Estilo">
+        <p class="logo-nome" aria-hidden="true">C<svg viewBox="0 0 50 82" aria-hidden="true"><path d="M25 30 C 25 16, 32 6, 46 3" fill="none" stroke="#FAF3F3" stroke-width="3" stroke-linecap="round"/><path d="M25 16 L47 32 V80 H3 V32 Z" fill="#CBA86B"/><circle cx="25" cy="33" r="4.4" fill="#3A1A27"/><rect x="12" y="52" width="26" height="5.4" fill="#3A1A27"/><rect x="12" y="62" width="16" height="2.8" fill="#3A1A27"/><rect x="12" y="68.5" width="16" height="2.8" fill="#3A1A27"/></svg>digo</p>
+        <p class="logo-sub" aria-hidden="true">de Estilo</p>
+      </div>
+
+      <h1>O Decodificador <span>de Estilo</span></h1>
+      <p class="lead">19 perguntas para descobrir o seu estilo predominante e os seus dois estilos secundários. Leva menos de 15 minutos.</p>
+
+      <ul class="regras">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CBA86B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Não existem respostas certas ou erradas.</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CBA86B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Responda pensando em quem você realmente é, e não na imagem que gostaria de transmitir.</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CBA86B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Em cada pergunta, escolha a opção que mais combina com você.</li>
+      </ul>
+
+      <button class="btn" type="button" id="comecar">Começar o teste</button>
+      <button class="retomar" type="button" id="retomar" hidden>Continuar de onde parei</button>
+    </div>
+  </section>
+
+  <!-- PERGUNTAS -->
+  <section id="tela-perguntas" hidden>
+    <header class="topo">
+      <div class="wrap">
+        <div class="logo" role="img" aria-label="Código de Estilo">
+          <p class="logo-nome" aria-hidden="true">C<svg viewBox="0 0 50 82" aria-hidden="true"><path d="M25 30 C 25 16, 32 6, 46 3" fill="none" stroke="#FAF3F3" stroke-width="3" stroke-linecap="round"/><path d="M25 16 L47 32 V80 H3 V32 Z" fill="#CBA86B"/><circle cx="25" cy="33" r="4.4" fill="#3A1A27"/><rect x="12" y="52" width="26" height="5.4" fill="#3A1A27"/><rect x="12" y="62" width="16" height="2.8" fill="#3A1A27"/><rect x="12" y="68.5" width="16" height="2.8" fill="#3A1A27"/></svg>digo</p>
+          <p class="logo-sub" aria-hidden="true">de Estilo</p>
+        </div>
+        <span class="contador" id="contador" aria-live="polite"></span>
+      </div>
+      <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+    </header>
+    <div class="wrap pergunta">
+      <p class="tema" id="tema"></p>
+      <h2 id="titulo" tabindex="-1"></h2>
+      <p class="dica">Escolha a opção que mais combina com você.</p>
+      <div class="opcoes" id="opcoes" role="group" aria-labelledby="titulo"></div>
+      <div class="navega">
+        <button class="voltar" type="button" id="voltar">‹ Voltar</button>
+        <button class="btn btn-escuro seguir" type="button" id="seguir" hidden>Ver meu resultado</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTADO -->
+  <section id="tela-resultado" hidden>
+    <div class="res-topo">
+      <div class="wrap">
+        <div class="logo" role="img" aria-label="Código de Estilo">
+          <p class="logo-nome" aria-hidden="true">C<svg viewBox="0 0 50 82" aria-hidden="true"><path d="M25 30 C 25 16, 32 6, 46 3" fill="none" stroke="#FAF3F3" stroke-width="3" stroke-linecap="round"/><path d="M25 16 L47 32 V80 H3 V32 Z" fill="#CBA86B"/><circle cx="25" cy="33" r="4.4" fill="#3A1A27"/><rect x="12" y="52" width="26" height="5.4" fill="#3A1A27"/><rect x="12" y="62" width="16" height="2.8" fill="#3A1A27"/><rect x="12" y="68.5" width="16" height="2.8" fill="#3A1A27"/></svg>digo</p>
+          <p class="logo-sub" aria-hidden="true">de Estilo</p>
+        </div>
+        <h1 id="res-titulo" tabindex="-1">O seu estilo predominante é</h1>
+        <p class="predominante" id="res-pred"></p>
+        <p class="apelido" id="res-apelido"></p>
+        <div class="trio">
+          <div><small>Predominante</small><strong id="trio-1"></strong></div>
+          <div><small>Secundário</small><strong id="trio-2"></strong></div>
+          <div><small>Secundário</small><strong id="trio-3"></strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="wrap">
+        <h2>Como ficaram as suas respostas</h2>
+        <p>Quantas vezes cada estilo apareceu nas suas 19 escolhas.</p>
+        <div class="grafico" id="grafico"></div>
+        <p class="aviso" id="empate" hidden style="text-align:left;margin-top:14px"></p>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="wrap">
+        <h2>A sua fórmula do look</h2>
+        <p>Base, personalidade e assinatura, montadas com os seus três estilos.</p>
+        <div class="formula" id="formula"></div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <div class="wrap">
+        <h2>Os seus três estilos</h2>
+        <p>O resultado é um ponto de partida para o seu autoconhecimento, não uma regra para seguir à risca.</p>
+        <div id="estilos"></div>
+      </div>
+    </div>
+
+    <div class="wrap acoes">
+      <button class="btn btn-escuro" type="button" id="salvar">Salvar o resultado em PDF</button>
+      <button class="btn btn-linha" type="button" id="refazer">Refazer o teste</button>
+      <p class="aviso">Dica: tire um print desta tela. Você vai usar o resultado nas próximas aulas.</p>
+    </div>
+  </section>
+
+  <footer class="rodape">Código de Estilo · Fabi Lazari</footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // Letra do teste da Fabi -> estilo (chave do "Resultado" do PDF)
+    var ORDEM = ["a", "b", "c", "d", "e", "f", "g"];
+
+    var ESTILOS = {
+      a: {
+        nome: "Natural", apelido: "ou Esportivo",
+        essencia: "Naturalidade, simplicidade, praticidade e conforto. Você gosta de estar bem-vestida, mas prefere roupas que tragam bem-estar e funcionalidade.",
+        comunica: "Acessibilidade, espontaneidade, leveza, informalidade e proximidade.",
+        roupas: "Camisetas básicas, camisas de algodão ou linho, jeans, calças de sarja, bermudas e vestidos de modelagem mais solta.",
+        calcados: "Tênis casuais, sapatilhas, mocassins despojados, rasteiras e sandálias de salto baixo.",
+        bolsas: "Práticas e funcionais: transversais, shoppers, mochilas e modelos de ombro.",
+        acessorios: "Argolas simples, brincos pequenos, relógios, colares delicados e materiais naturais.",
+        atencao: "Priorizar demais o conforto pode deixar a produção informal demais para algumas ocasiões. Uma camisa de linho aberta, um cinto ou uma bolsa estruturada já mudam a mensagem.",
+        base: "uma calça jeans e uma camiseta ou camisa de algodão",
+        personalidade: "uma jaqueta jeans, uma camisa de linho aberta ou um tênis",
+        assinatura: "uma argola simples, um relógio ou uma bolsa transversal"
+      },
+      b: {
+        nome: "Elegante", apelido: "ou Contemporâneo",
+        essencia: "Refinamento, sofisticação, harmonia e qualidade. Você presta atenção ao tecido, ao acabamento e ao caimento.",
+        comunica: "Sofisticação, segurança, autoridade, refinamento e presença.",
+        roupas: "Conjuntos de alfaiataria, blazers bem cortados, calças de modelagem impecável, camisas de tecidos nobres, blusas fluidas e vestidos sofisticados.",
+        calcados: "Scarpins, slingbacks, sandálias refinadas e mocassins elegantes.",
+        bolsas: "Linhas limpas, bons acabamentos, formatos estruturados ou minimalistas.",
+        acessorios: "Brincos de design sofisticado, colares na medida certa, braceletes e peças de acabamento refinado.",
+        atencao: "A imagem pode ficar formal demais ou distante. Um blazer sofisticado com camiseta de qualidade e jeans de bom caimento equilibra.",
+        base: "uma calça de alfaiataria e uma blusa de tecido nobre",
+        personalidade: "um blazer bem cortado ou uma blusa acetinada",
+        assinatura: "um brinco de design sofisticado ou uma bolsa de linhas limpas"
+      },
+      c: {
+        nome: "Romântico", apelido: "",
+        essencia: "Suavidade, delicadeza, feminilidade e sensibilidade. Você valoriza elementos que transmitem leveza e acolhimento.",
+        comunica: "Doçura, sensibilidade, feminilidade, suavidade e proximidade.",
+        roupas: "Vestidos fluidos, saias com movimento, babados, mangas bufantes, rendas, bordados delicados e laços.",
+        calcados: "Sapatilhas, sandálias de tiras delicadas, sapatos com laço e linhas suaves.",
+        bolsas: "Formatos arredondados, tamanhos menores, alças delicadas e acabamentos femininos.",
+        acessorios: "Pérolas, brincos pequenos, colares com pingente, flores, laços e formas arredondadas.",
+        atencao: "Muitos elementos românticos juntos podem deixar a imagem delicada demais ou até infantilizada. Combine uma peça romântica com outra de linhas mais estruturadas.",
+        base: "um vestido floral, uma saia fluida ou uma blusa com detalhes delicados",
+        personalidade: "uma blusa com babados, uma peça de renda ou uma saia com movimento",
+        assinatura: "um brinco de pérolas ou um colar com pingente delicado"
+      },
+      d: {
+        nome: "Sensual", apelido: "ou Sexy",
+        essencia: "Valorização da silhueta, autoconfiança e uma feminilidade mais marcante. Você gosta de roupas que acompanham as formas do corpo.",
+        comunica: "Confiança, magnetismo, ousadia, feminilidade e sensualidade.",
+        roupas: "Vestidos ajustados, saias que acompanham a silhueta, decotes, fendas, recortes estratégicos e modelagens que valorizam as curvas.",
+        calcados: "Scarpins, sandálias de tiras finas, botas de salto e modelos que alongam as pernas.",
+        bolsas: "Menores, estruturadas ou com acabamentos marcantes.",
+        acessorios: "Brincos de destaque, colares que acompanham o decote e braceletes.",
+        atencao: "Muitos elementos sensuais ao mesmo tempo podem passar uma mensagem mais intensa do que você deseja. Escolha qual região quer destacar e equilibre o resto.",
+        base: "uma peça que acompanha a silhueta, como um vestido ajustado ou uma saia lápis",
+        personalidade: "uma peça com decote, fenda ou recorte, ou um tecido acetinado",
+        assinatura: "um cinto que marca a cintura ou um colar que acompanha o decote"
+      },
+      e: {
+        nome: "Dramático", apelido: "ou Urbano",
+        essencia: "Modernidade, força visual, ousadia e atitude. Você gosta de design marcante e modelagens estruturadas.",
+        comunica: "Força, independência, modernidade, personalidade e autoridade.",
+        roupas: "Blazers de ombros estruturados, jaquetas de couro, calças de cortes marcantes, peças assimétricas e recortes geométricos.",
+        calcados: "Botas de design marcante, coturnos, scarpins de bico fino e sapatos de linhas geométricas.",
+        bolsas: "Formatos estruturados, linhas angulares e detalhes metálicos.",
+        acessorios: "Brincos geométricos, colares esculturais, braceletes largos e correntes marcantes.",
+        atencao: "Algumas combinações podem passar uma imagem rígida, distante ou intimidadora. Para mais proximidade, combine peças estruturadas com tecidos leves.",
+        base: "uma calça de cortes marcantes e uma blusa de linhas retas",
+        personalidade: "um blazer de ombros estruturados ou uma jaqueta de couro",
+        assinatura: "um brinco geométrico ou uma bolsa de linhas angulares"
+      },
+      f: {
+        nome: "Tradicional", apelido: "ou Clássico",
+        essencia: "Discrição, organização, sobriedade e o que é atemporal. Você prefere cortes clássicos e combinações equilibradas.",
+        comunica: "Credibilidade, seriedade, estabilidade, confiança e profissionalismo.",
+        roupas: "Camisas de botão, blazers de corte clássico, calças de alfaiataria, saias retas, cardigãs e vestidos tubinho.",
+        calcados: "Scarpins clássicos, mocassins, sapatilhas estruturadas e sapatos de linhas discretas.",
+        bolsas: "Formatos estruturados, cores neutras e poucos detalhes.",
+        acessorios: "Pérolas, relógios tradicionais, correntes delicadas e brincos pequenos.",
+        atencao: "Só peças muito conservadoras podem deixar a imagem rígida ou até envelhecida. Modelagens clássicas com cortes atuais resolvem sem perder a essência.",
+        base: "uma calça de alfaiataria e uma camisa de botão",
+        personalidade: "um blazer de corte clássico ou um cardigã",
+        assinatura: "um colar de pérolas ou um relógio tradicional"
+      },
+      g: {
+        nome: "Criativo", apelido: "",
+        essencia: "Originalidade, experimentação, liberdade e individualidade. Para você, a moda é um jeito de expressar ideias e personalidade.",
+        comunica: "Autenticidade, inovação, espontaneidade, ousadia e personalidade.",
+        roupas: "Modelagens diferenciadas, estampas variadas, peças coloridas, sobreposições e texturas fora do convencional.",
+        calcados: "Cores marcantes, formatos diferentes, plataformas e tênis de design criativo.",
+        bolsas: "Formatos inusitados, estampas, texturas ou cores contrastantes.",
+        acessorios: "Brincos esculturais, colares marcantes, broches, lenços, peças artesanais e vintage.",
+        atencao: "Muitos elementos de destaque ao mesmo tempo criam excesso de informação visual. Escolha um protagonista, como uma bolsa colorida sobre uma roupa neutra.",
+        base: "uma peça de modelagem diferenciada ou uma estampa que você ama",
+        personalidade: "uma sobreposição inesperada ou uma peça de cor marcante",
+        assinatura: "uma bolsa colorida, um lenço ou um acessório artesanal"
+      }
+    };
+
+    // Perguntas do teste da Fabi. As opções a..g mantêm a chave original.
+    // Nas perguntas de peças, as fotos do PDF viraram descrições.
+    var PERGUNTAS = [
+      { tema: "Personalidade", titulo: "Como você descreveria a sua personalidade?", o: {
+        a: "Informal, espontânea, ativa, alegre, energética, divertida, despretensiosa",
+        b: "Exigente, refinada, bem-sucedida, reservada, educada, preparada, perspicaz",
+        c: "Feminina, meiga, delicada, carinhosa, gentil, sensível, romântica",
+        d: "Glamorosa, sensual, ousada, magnética, provocante, atraente",
+        e: "Sofisticada, moderna, firme, distante, urbana, autoconfiante",
+        f: "Conservadora, séria, organizada, sistemática, eficiente, confiável",
+        g: "Exótica, aventureira, inovadora, original, artística, imaginativa" } },
+      { tema: "Roupa preferida", titulo: "Como é a sua roupa preferida?", o: {
+        a: "Confortável, prática de usar e de cuidar",
+        b: "Discreta, mas com toques refinados",
+        c: "Delicada, de cores suaves",
+        d: "Ajusta-se perfeitamente ao meu corpo",
+        e: "Estruturada e moderna",
+        f: "Discreta, que passa despercebida",
+        g: "Um “mix” na hora de me vestir, com peças de brechó" } },
+      { tema: "Elogio", titulo: "Qual elogio você gosta de ouvir?", o: {
+        a: "Você é muito divertida",
+        b: "Você é muito elegante",
+        c: "Você é muito delicada",
+        d: "Você é muito sexy",
+        e: "Você é muito sofisticada",
+        f: "Você é muito séria",
+        g: "Você é muito criativa" } },
+      { tema: "Caimento", titulo: "Qual é o caimento ideal das suas roupas?", o: {
+        a: "Solta no corpo: preciso me movimentar com conforto",
+        b: "Perfeito, como se fosse feita sob medida",
+        c: "Fluido, com caimento leve e suave",
+        d: "Ajustado ao corpo, valorizando partes estratégicas",
+        e: "Estruturado, com formas e volumes definidos e marcantes",
+        f: "Clássico, de linhas retas e discretas",
+        g: "Desestruturado, assimétrico, com caimento diferente" } },
+      { tema: "Trabalho", titulo: "No seu trabalho atual, qual imagem você precisa transmitir?", o: {
+        a: "Amigável, acessível, leve",
+        b: "Capacidade, confiança",
+        c: "Suavidade, delicadeza, paciência",
+        d: "Glamour, expansividade",
+        e: "Assertividade, imponência, ousadia",
+        f: "Conservadorismo, competência",
+        g: "Criatividade, ludicidade" } },
+      { tema: "Cores", titulo: "Ao montar um look, como são as suas cores?", o: {
+        a: "Básicas e simples: azuis, verdes, amarelos",
+        b: "Elegantes: tons pastel e cores neutras",
+        c: "Delicadas e femininas, cores claras",
+        d: "Escuras. Adoro vermelho, preto, prata e dourado",
+        e: "Fortes, escuras, de alto contraste, cores frias",
+        f: "Neutras e atemporais: branco, preto, azul-marinho",
+        g: "Vibrantes, intensas, quentes e criativas" } },
+      { tema: "Estampas", titulo: "Quais estampas você prefere?", o: {
+        a: "Básicas: listras, xadrez, paisagens, cores alegres",
+        b: "Feitas na trama do tecido, como tweed e jacquard",
+        c: "Florais, aquarelas e poá pequeno em cores delicadas",
+        d: "Animal print e estampas gráficas que chamam atenção e valorizam o corpo",
+        e: "Listras fortes, pied-poule e geométricas em cores contrastantes",
+        f: "Atemporais e clássicas: risca de giz, príncipe de gales, espinha de peixe",
+        g: "Diferentes do usual: criativas, divertidas, étnicas" } },
+      { tema: "Detalhes", titulo: "Quais detalhes você adora?", o: {
+        a: "Roupas sem detalhes. Sou muito básica para vestir",
+        b: "Detalhes elegantes que dão um ar refinado à roupa",
+        c: "Detalhes femininos como babados, rendas e pregas",
+        d: "Decotes, fendas e detalhes que valorizam o meu corpo",
+        e: "Poucos detalhes, porém grandes, para um efeito marcante",
+        f: "Detalhes discretos",
+        g: "Detalhes diferentes do padrão" } },
+      { tema: "Estilo de roupa", titulo: "Qual é o seu estilo de roupa preferido?", o: {
+        a: "O básico, confortável e prático, às vezes com uma pegada rústica",
+        b: "Peças clean, clássicas, mas sofisticadas. Menos é mais!",
+        c: "Roupas delicadas, femininas e românticas",
+        d: "Roupas sensuais na medida certa",
+        e: "Roupas bem urbanas, sempre com peças impactantes",
+        f: "Muitas roupas formais e tradicionais, que são atemporais",
+        g: "Roupas diferentes, e pronto!" } },
+      { tema: "Compras", titulo: "Como você gosta de fazer as suas compras?", o: {
+        a: "Compro quando preciso. Gosto de facilidade e detesto provar muitas roupas",
+        b: "Compro para atualizar o que já tenho. Gosto de qualidade e atualidade",
+        c: "Adoro ir às compras, compro por prazer e amo detalhes delicados",
+        d: "Adoro peças que valorizam o meu corpo e gosto de tendências",
+        e: "Compro o que está nas vitrines, nas novelas e nas revistas. Adoro lançamentos",
+        f: "Faço compras planejadas, gosto de qualidade e não ligo para moda",
+        g: "Adoro lugares alternativos, brechós e feiras de artesanato" } },
+      { tema: "Tecidos", titulo: "Você escolhe certos tecidos porque eles…", o: {
+        a: "São fáceis de cuidar",
+        b: "São sofisticados",
+        c: "São delicados",
+        d: "Ficam perfeitos no corpo",
+        e: "São atuais, estão na moda",
+        f: "São de qualidade",
+        g: "São interessantes, diferentes" } },
+      { tema: "Sapatos", titulo: "Como são os seus sapatos preferidos?", o: {
+        a: "Essencialmente confortáveis",
+        b: "Essencialmente sofisticados",
+        c: "Essencialmente delicados",
+        d: "Essencialmente perfeitos para o meu corpo",
+        e: "Essencialmente lançamentos",
+        f: "Essencialmente duráveis",
+        g: "Essencialmente diferentes" } },
+      { tema: "Inspiração", titulo: "Em qual estilo você gosta de se inspirar?", o: {
+        a: "Gisele Bündchen",
+        b: "Kate Middleton",
+        c: "Taylor Swift",
+        d: "Kim Kardashian",
+        e: "Victoria Beckham",
+        f: "Rainha Letizia",
+        g: "Gaby Amarantos" } },
+      { tema: "Calças", titulo: "Qual destas calças você escolheria?", o: {
+        a: "Jeans reto de lavagem clara, com a barra dobrada",
+        b: "Alfaiataria bege de corte reto, com vinco",
+        c: "Pantalona rosa-clara, fluida e leve",
+        d: "Calça de couro preta, justa ao corpo",
+        e: "Cigarrete metalizada, em jacquard brilhante",
+        f: "Alfaiataria cáqui clássica, com cinto e barra italiana",
+        g: "Calça preta com babados volumosos de tule nas laterais" } },
+      { tema: "Sapatos", titulo: "Qual destes sapatos você escolheria?", o: {
+        a: "Tênis branco casual",
+        b: "Scarpin nude de salto fino",
+        c: "Sapatilha rosa com laço",
+        d: "Scarpin preto de salto agulha, com recortes transparentes",
+        e: "Bota curta preta de bico fino, com tachas",
+        f: "Slingback bege com bico preto e salto bloco",
+        g: "Sandália de couro amarrada com cadarço e solado de juta" } },
+      { tema: "Vestidos", titulo: "Qual destes vestidos você escolheria?", o: {
+        a: "Chemise jeans com cinto",
+        b: "Tubinho preto liso, de corte impecável",
+        c: "Vestido de renda off-white em camadas",
+        d: "Vestido preto justo de um ombro só, com recortes",
+        e: "Vestido preto assimétrico com manga branca escultural",
+        f: "Vestido cinza de alfaiataria, sem mangas, com cinto",
+        g: "Vestido listrado colorido, com rosas aplicadas" } },
+      { tema: "Saias", titulo: "Qual destas saias você escolheria?", o: {
+        a: "Minissaia jeans com rasgos",
+        b: "Saia lápis preta",
+        c: "Saia midi rodada, com pregas em tons de rosa",
+        d: "Saia de couro preta com zíper diagonal e fenda",
+        e: "Saia vermelha envelope, com faixa pink e fenda",
+        f: "Saia reta amarela, comprimento midi",
+        g: "Saia jeans patchwork com botões" } },
+      { tema: "Bolsas", titulo: "Qual destas bolsas você escolheria?", o: {
+        a: "Mochila de couro caramelo",
+        b: "Bolsa de mão estruturada, cor vinho",
+        c: "Bolsa saco rosa, fechada com cordão",
+        d: "Bolsa vermelha com alça de corrente, usada no ombro",
+        e: "Bolsa roxa geométrica, com alça de metal",
+        f: "Bolsa preta de verniz matelassê",
+        g: "Bolsa de macramê colorida, feita à mão" } },
+      { tema: "Acessórios", titulo: "Qual destes acessórios você escolheria?", o: {
+        a: "Colar longo e fino com pingentes, sobre uma camiseta",
+        b: "Brinco grande de esferas douradas, com anel combinando",
+        c: "Colares finos em camadas, com pingente de coração",
+        d: "Choker fina com corrente longa descendo pelo decote",
+        e: "Colar longo de pedras roxas, com anéis de pedra",
+        f: "Colar de pérolas de três voltas",
+        g: "Colar e brinco artesanais coloridos, em formato de gota" } }
+    ];
+
+    var TOTAL = PERGUNTAS.length;
+    var CHAVE = "decodificador-estilo-v1";
+    var respostas = new Array(TOTAL).fill(null);
+    var atual = 0;
+
+    // Embaralha as opções de cada pergunta (sempre na mesma ordem para aquela pergunta),
+    // para a letra não denunciar o estilo.
+    function embaralhar(i) {
+      var arr = ORDEM.slice(), s = (i + 1) * 9301 + 49297;
+      for (var k = arr.length - 1; k > 0; k--) {
+        s = (s * 9301 + 49297) % 233280;
+        var j = Math.floor((s / 233280) * (k + 1));
+        var t = arr[k]; arr[k] = arr[j]; arr[j] = t;
+      }
+      return arr;
+    }
+
+    var $ = function (id) { return document.getElementById(id); };
+    function mostrar(id) {
+      ["tela-abertura", "tela-perguntas", "tela-resultado"].forEach(function (t) { $(t).hidden = t !== id; });
+      window.scrollTo(0, 0);
+    }
+    function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify({ r: respostas, i: atual })); } catch (e) {} }
+    function carregar() {
+      try { var d = JSON.parse(localStorage.getItem(CHAVE) || "null"); if (d && d.r && d.r.length === TOTAL) return d; } catch (e) {}
+      return null;
+    }
+
+    function renderPergunta() {
+      var p = PERGUNTAS[atual];
+      $("contador").textContent = "Pergunta " + (atual + 1) + " de " + TOTAL;
+      $("barra").style.width = (atual / TOTAL * 100) + "%";
+      $("tema").textContent = p.tema;
+      $("titulo").textContent = p.titulo;
+      var box = $("opcoes");
+      box.innerHTML = "";
+      embaralhar(atual).forEach(function (letra) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opcao";
+        b.setAttribute("aria-pressed", respostas[atual] === letra ? "true" : "false");
+        var m = document.createElement("span"); m.className = "marca"; m.setAttribute("aria-hidden", "true");
+        var t = document.createElement("span"); t.textContent = p.o[letra];
+        b.appendChild(m); b.appendChild(t);
+        b.addEventListener("click", function () { escolher(letra); });
+        box.appendChild(b);
+      });
+      $("voltar").disabled = atual === 0;
+      var completo = respostas.every(function (x) { return x; });
+      $("seguir").hidden = !(atual === TOTAL - 1 && completo);
+      $("titulo").focus({ preventScroll: true });
+    }
+
+    var travado = false;
+    function escolher(letra) {
+      if (travado) return;
+      respostas[atual] = letra;
+      salvar();
+      Array.prototype.forEach.call($("opcoes").children, function (b, k) {
+        b.setAttribute("aria-pressed", embaralhar(atual)[k] === letra ? "true" : "false");
+      });
+      travado = true;
+      setTimeout(function () {
+        travado = false;
+        var falta = respostas.indexOf(null);
+        if (atual < TOTAL - 1) { atual++; salvar(); renderPergunta(); window.scrollTo(0, 0); }
+        else if (falta !== -1) { atual = falta; salvar(); renderPergunta(); window.scrollTo(0, 0); }
+        else { resultado(); }
+      }, 280);
+    }
+
+    function ranking() {
+      var cont = {}; ORDEM.forEach(function (l) { cont[l] = 0; });
+      respostas.forEach(function (l) { if (l) cont[l]++; });
+      // Desempate: quem apareceu primeiro nas respostas (as primeiras perguntas falam de personalidade).
+      var primeira = {}; ORDEM.forEach(function (l) { var i = respostas.indexOf(l); primeira[l] = i === -1 ? 99 : i; });
+      var lista = ORDEM.slice().sort(function (x, y) { return cont[y] - cont[x] || primeira[x] - primeira[y]; });
+      return { lista: lista, cont: cont };
+    }
+
+    function nomeCompleto(l) { var e = ESTILOS[l]; return e.nome + (e.apelido ? " " + e.apelido : ""); }
+
+    function resultado() {
+      var r = ranking(), top = r.lista.slice(0, 3), cont = r.cont;
+      $("res-pred").textContent = ESTILOS[top[0]].nome;
+      $("res-apelido").textContent = ESTILOS[top[0]].apelido ? "(" + ESTILOS[top[0]].apelido + ")" : "";
+      $("trio-1").textContent = ESTILOS[top[0]].nome;
+      $("trio-2").textContent = ESTILOS[top[1]].nome;
+      $("trio-3").textContent = ESTILOS[top[2]].nome;
+
+      var max = cont[r.lista[0]] || 1, g = $("grafico");
+      g.innerHTML = "";
+      r.lista.forEach(function (l, i) {
+        var linha = document.createElement("div");
+        linha.className = "linha-g" + (i === 0 ? " top1" : i < 3 ? " top" : "");
+        var n = document.createElement("span"); n.textContent = ESTILOS[l].nome;
+        var tr = document.createElement("span"); tr.className = "trilho";
+        var b = document.createElement("span"); b.style.width = (cont[l] / max * 100) + "%"; tr.appendChild(b);
+        var v = document.createElement("b"); v.textContent = cont[l];
+        linha.appendChild(n); linha.appendChild(tr); linha.appendChild(v);
+        g.appendChild(linha);
+      });
+
+      var emp = $("empate");
+      var terceiro = cont[top[2]], quarto = cont[r.lista[3]];
+      if (terceiro === quarto) {
+        emp.hidden = false;
+        emp.textContent = "O " + ESTILOS[top[2]].nome + " e o " + ESTILOS[r.lista[3]].nome + " empataram. Assista às aulas dos dois e veja qual faz mais sentido para você.";
+      } else { emp.hidden = true; }
+
+      var f = $("formula"), e1 = ESTILOS[top[0]], e2 = ESTILOS[top[1]], e3 = ESTILOS[top[2]];
+      f.innerHTML = "";
+      [["1", "Base · " + e1.nome, "Comece com " + e1.base + "."],
+       ["2", "Personalidade · " + e2.nome, "Acrescente " + e2.personalidade + "."],
+       ["3", "Assinatura · " + e3.nome, "Finalize com " + e3.assinatura + "."]].forEach(function (p) {
+        var d = document.createElement("div"); d.className = "passo";
+        var n = document.createElement("span"); n.className = "num"; n.textContent = p[0];
+        var c = document.createElement("div");
+        var h = document.createElement("h3"); h.textContent = p[1];
+        var t = document.createElement("p"); t.textContent = p[2];
+        c.appendChild(h); c.appendChild(t); d.appendChild(n); d.appendChild(c); f.appendChild(d);
+      });
+
+      var box = $("estilos");
+      box.innerHTML = "";
+      top.forEach(function (l, i) {
+        var e = ESTILOS[l], a = document.createElement("article"); a.className = "estilo";
+        function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt) x.textContent = txt; return x; }
+        a.appendChild(el("p", "rotulo", i === 0 ? "Estilo predominante" : "Estilo secundário"));
+        a.appendChild(el("h3", "", nomeCompleto(e === undefined ? l : l)));
+        a.appendChild(el("p", "", e.essencia));
+        var dl = el("dl");
+        [["O que comunica", e.comunica], ["Roupas", e.roupas], ["Calçados", e.calcados], ["Bolsas", e.bolsas], ["Acessórios", e.acessorios]].forEach(function (x) {
+          var w = el("div"); w.appendChild(el("dt", "", x[0])); w.appendChild(el("dd", "", x[1])); dl.appendChild(w);
+        });
+        a.appendChild(dl);
+        var at = el("p", "atencao"); var s = el("strong", "", "Ponto de atenção: "); at.appendChild(s); at.appendChild(document.createTextNode(e.atencao));
+        a.appendChild(at);
+        box.appendChild(a);
+      });
+
+      try { localStorage.setItem(CHAVE + "-resultado", JSON.stringify(top)); } catch (x) {}
+      mostrar("tela-resultado");
+      $("res-titulo").focus({ preventScroll: true });
+    }
+
+    // Eventos
+    $("comecar").addEventListener("click", function () {
+      respostas = new Array(TOTAL).fill(null); atual = 0; salvar();
+      mostrar("tela-perguntas"); renderPergunta();
+    });
+    $("retomar").addEventListener("click", function () {
+      var d = carregar(); if (!d) return;
+      respostas = d.r; atual = Math.min(d.i, TOTAL - 1);
+      if (respostas.every(function (x) { return x; })) { resultado(); return; }
+      mostrar("tela-perguntas"); renderPergunta();
+    });
+    $("voltar").addEventListener("click", function () { if (atual > 0) { atual--; salvar(); renderPergunta(); } });
+    $("seguir").addEventListener("click", resultado);
+    $("refazer").addEventListener("click", function () {
+      respostas = new Array(TOTAL).fill(null); atual = 0; salvar(); mostrar("tela-abertura"); $("retomar").hidden = true;
+    });
+    $("salvar").addEventListener("click", function () { window.print(); });
+
+    var guardado = carregar();
+    if (guardado && guardado.r.some(function (x) { return x; })) {
+      var feito = guardado.r.every(function (x) { return x; });
+      $("retomar").hidden = false;
+      $("retomar").textContent = feito ? "Ver o meu resultado de novo" : "Continuar de onde parei";
+    }
+  })();
+  </script>
+</body>
+</html>
