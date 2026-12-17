@@ -31,15 +31,41 @@
     .logo .logo-sub { margin: -.397em 0 0 .14em; font-weight: 600; font-size: .295em; line-height: 1; letter-spacing: .285em; text-transform: uppercase; color: var(--gold); }
 
     /* Abertura */
-    .abertura { min-height: 100vh; min-height: 100svh; background: var(--night); color: var(--mist); display: flex; flex-direction: column; }
-    .abertura .wrap { flex: 1; display: flex; flex-direction: column; padding-top: 36px; padding-bottom: 36px; }
-    .kicker { margin: 0; font-size: .78rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
-    .abertura h1 { margin: 44px 0 14px; font-size: clamp(2.1rem, 8vw, 3rem); font-weight: 800; line-height: 1.05; letter-spacing: -.035em; }
+    .abertura { position: relative; min-height: 100vh; min-height: 100svh; background: radial-gradient(120% 70% at 50% 0%, #52283A 0%, var(--night) 62%); color: var(--mist); display: flex; flex-direction: column; overflow: hidden; }
+    .abertura .wrap { position: relative; flex: 1; width: 100%; display: flex; flex-direction: column; padding-top: 26px; padding-bottom: 28px; }
+    .ab-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .selo { font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--night); background: var(--gold); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+    .leque { position: relative; height: 200px; margin: 18px auto 0; width: 100%; max-width: 360px; }
+    .carta { position: absolute; bottom: 0; left: 50%; width: 112px; height: 148px; margin-left: -56px; background: #fff; border-radius: 14px; padding: 7px 7px 26px; box-shadow: 0 18px 40px rgba(0,0,0,.35); transform-origin: 50% 120%; animation: entra .7s cubic-bezier(.2,.8,.2,1) both; }
+    .carta img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 9px; background: #fff; }
+    .carta b { position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font-size: .66rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--plum); }
+    .carta:nth-child(1) { --r: -14deg; --x: -80px; animation-delay: .05s; }
+    .carta:nth-child(2) { --r: 0deg; --x: 0px; z-index: 2; bottom: 16px; animation-delay: .18s; }
+    .carta:nth-child(3) { --r: 14deg; --x: 80px; animation-delay: .31s; }
+    .carta { transform: translateX(var(--x)) rotate(var(--r)); }
+    @keyframes entra { from { opacity: 0; translate: 0 36px; } to { opacity: 1; translate: 0 0; } }
+    .pendente { position: absolute; z-index: 3; top: -30px; right: 0; width: 58px; transform-origin: 46px 4px; animation: balanca 3.2s ease-in-out infinite; }
+    @keyframes balanca { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(7deg); } }
+    .kicker { margin: 12px 0 0; text-align: center; font-size: .74rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+    .abertura h1 { margin: 6px 0 10px; text-align: center; font-size: clamp(2.2rem, 9.6vw, 3.3rem); font-weight: 800; line-height: 1.02; letter-spacing: -.04em; }
     .abertura h1 span { color: var(--gold); }
-    .abertura .lead { margin: 0 0 26px; color: var(--on-night-muted); font-size: 1.02rem; }
-    .regras { list-style: none; margin: 0 0 34px; padding: 0; display: grid; gap: 12px; }
-    .regras li { display: flex; gap: 12px; align-items: flex-start; font-size: .97rem; }
-    .regras svg { flex: 0 0 22px; margin-top: 3px; }
+    .abertura .lead { margin: 0 auto 14px; max-width: 30ch; text-align: center; color: var(--on-night-muted); font-size: 1rem; }
+    .fatos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 16px; }
+    .fatos div { text-align: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 8px 6px; }
+    .fatos strong { display: block; font-size: 1.25rem; font-weight: 800; line-height: 1.1; color: var(--gold); }
+    .fatos small { display: block; font-size: .72rem; color: var(--on-night-muted); line-height: 1.3; }
+    .faixa { margin: 0 -20px 16px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+    .faixa ul { display: flex; gap: 10px; width: max-content; margin: 0; padding: 0; list-style: none; animation: corre 26s linear infinite; }
+    .faixa li { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px 8px 10px; border-radius: 8px 999px 999px 8px; border: 1px solid rgba(203,168,107,.45); color: var(--mist); font-size: .85rem; font-weight: 600; white-space: nowrap; }
+    .faixa li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 2px solid var(--gold); }
+    @keyframes corre { to { transform: translateX(-50%); } }
+    .regras { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+    .regras li { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; color: var(--on-night-muted); }
+    .regras svg { flex: 0 0 18px; margin-top: 3px; }
+    .seta { display: inline-block; transition: transform .2s ease; }
+    .btn:hover .seta { transform: translateX(4px); }
+    .pulsa { animation: pulsa 2.4s ease-in-out infinite; }
+    @keyframes pulsa { 0%, 100% { box-shadow: 0 0 0 0 rgba(203,168,107,.55); } 60% { box-shadow: 0 0 0 14px rgba(203,168,107,0); } }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 30px; border: 0; border-radius: 999px; background: var(--gold); color: var(--night); font-size: 1.05rem; font-weight: 700; cursor: pointer; text-decoration: none; transition: transform .15s ease, background .15s ease; }
     .btn:hover { background: #D6B77F; }
     .btn:active { transform: scale(.98); }
@@ -69,6 +95,14 @@
     .opcao[aria-pressed="true"] { border-color: var(--plum); background: #F6ECEF; }
     .opcao[aria-pressed="true"] .marca { border-color: var(--plum); background: var(--plum); }
     .opcao[aria-pressed="true"] .marca::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mist); }
+    .opcoes.fotos { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .opcoes.fotos .opcao { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; min-height: 0; position: relative; }
+    .opcoes.fotos .opcao img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: #fff; }
+    .opcoes.fotos .opcao .legenda { padding: 9px 10px 11px; font-size: .8rem; line-height: 1.35; border-top: 1px solid var(--line); }
+    .opcoes.fotos .opcao .marca { position: absolute; top: 8px; right: 8px; flex: none; width: 26px; height: 26px; background: rgba(255,255,255,.92); }
+    .opcoes.fotos .opcao[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--plum); }
+    .opcoes.fotos .opcao[aria-pressed="true"] .marca { background: var(--plum); border-color: var(--plum); }
+    .opcoes.fotos .opcao:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 5px); justify-self: center; }
     .navega { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; }
     .voltar { background: none; border: 0; color: var(--plum); font-weight: 600; cursor: pointer; padding: 12px 4px; min-height: 44px; }
     .voltar:disabled { opacity: .35; cursor: default; }
@@ -111,7 +145,7 @@
     .aviso { margin: 0; text-align: center; font-size: .85rem; color: var(--muted); }
     .rodape { background: var(--night); color: var(--on-night-muted); text-align: center; font-size: .8rem; padding: 26px 20px 34px; }
 
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .carta { opacity: 1; } }
     @media print {
       .topo, .acoes, .rodape, .abertura, .navega { display: none !important; }
       .res-topo, .formula { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -124,21 +158,45 @@
   <!-- ABERTURA -->
   <section class="abertura" id="tela-abertura">
     <div class="wrap">
-      <div class="logo" role="img" aria-label="Código de Estilo">
-        <p class="logo-nome" aria-hidden="true">C<svg viewBox="0 0 50 82" aria-hidden="true"><path d="M25 30 C 25 16, 32 6, 46 3" fill="none" stroke="#FAF3F3" stroke-width="3" stroke-linecap="round"/><path d="M25 16 L47 32 V80 H3 V32 Z" fill="#CBA86B"/><circle cx="25" cy="33" r="4.4" fill="#3A1A27"/><rect x="12" y="52" width="26" height="5.4" fill="#3A1A27"/><rect x="12" y="62" width="16" height="2.8" fill="#3A1A27"/><rect x="12" y="68.5" width="16" height="2.8" fill="#3A1A27"/></svg>digo</p>
-        <p class="logo-sub" aria-hidden="true">de Estilo</p>
+      <div class="ab-topo">
+        <div class="logo" role="img" aria-label="Código de Estilo">
+          <p class="logo-nome" aria-hidden="true">C<svg viewBox="0 0 50 82" aria-hidden="true"><path d="M25 30 C 25 16, 32 6, 46 3" fill="none" stroke="#FAF3F3" stroke-width="3" stroke-linecap="round"/><path d="M25 16 L47 32 V80 H3 V32 Z" fill="#CBA86B"/><circle cx="25" cy="33" r="4.4" fill="#3A1A27"/><rect x="12" y="52" width="26" height="5.4" fill="#3A1A27"/><rect x="12" y="62" width="16" height="2.8" fill="#3A1A27"/><rect x="12" y="68.5" width="16" height="2.8" fill="#3A1A27"/></svg>digo</p>
+          <p class="logo-sub" aria-hidden="true">de Estilo</p>
+        </div>
+        <span class="selo">Teste de estilo</span>
       </div>
 
-      <h1>O Decodificador <span>de Estilo</span></h1>
-      <p class="lead">19 perguntas para descobrir o seu estilo predominante e os seus dois estilos secundários. Leva menos de 15 minutos.</p>
+      <div class="leque" aria-hidden="true">
+        <div class="carta"><img src="fotos/saias-c.jpg" alt=""><b>?</b></div>
+        <div class="carta"><img src="fotos/vestidos-b.jpg" alt=""><b>?</b></div>
+        <div class="carta"><img src="fotos/bolsas-e.jpg" alt=""><b>?</b></div>
+        <svg class="pendente" viewBox="0 0 92 130" aria-hidden="true">
+          <path d="M46 4 C 46 20, 46 30, 46 40" fill="none" stroke="#FAF3F3" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M46 30 L84 56 V126 H8 V56 Z" fill="#CBA86B"/>
+          <circle cx="46" cy="56" r="6" fill="#3A1A27"/>
+          <text x="46" y="110" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="44" fill="#3A1A27">?</text>
+        </svg>
+      </div>
+
+      <p class="kicker">O Decodificador de Estilo</p>
+      <h1>Qual é o <span>seu estilo?</span></h1>
+      <p class="lead">Descubra o seu estilo predominante e os seus dois secundários.</p>
+
+      <div class="fatos">
+        <div><strong>19</strong><small>perguntas rápidas</small></div>
+        <div><strong>7</strong><small>estilos possíveis</small></div>
+        <div><strong>1</strong><small>resultado só seu</small></div>
+      </div>
+
+      <div class="faixa" aria-label="Os 7 estilos: Natural, Elegante, Romântico, Sensual, Dramático, Tradicional, Criativo">
+        <ul aria-hidden="true"><li>Natural</li><li>Elegante</li><li>Romântico</li><li>Sensual</li><li>Dramático</li><li>Tradicional</li><li>Criativo</li><li>Natural</li><li>Elegante</li><li>Romântico</li><li>Sensual</li><li>Dramático</li><li>Tradicional</li><li>Criativo</li></ul>
+      </div>
 
       <ul class="regras">
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CBA86B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Não existem respostas certas ou erradas.</li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CBA86B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Responda pensando em quem você realmente é, e não na imagem que gostaria de transmitir.</li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CBA86B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Em cada pergunta, escolha a opção que mais combina com você.</li>
-      </ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CBA86B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Não há resposta certa ou errada: escolha o que é a sua cara.</li>
+        </ul>
 
-      <button class="btn" type="button" id="comecar">Começar o teste</button>
+      <button class="btn pulsa" type="button" id="comecar">Começar o teste <span class="seta" aria-hidden="true">→</span></button>
       <button class="retomar" type="button" id="retomar" hidden>Continuar de onde parei</button>
     </div>
   </section>
@@ -158,7 +216,7 @@
     <div class="wrap pergunta">
       <p class="tema" id="tema"></p>
       <h2 id="titulo" tabindex="-1"></h2>
-      <p class="dica">Escolha a opção que mais combina com você.</p>
+      <p class="dica" id="dica">Escolha a opção que mais combina com você.</p>
       <div class="opcoes" id="opcoes" role="group" aria-labelledby="titulo"></div>
       <div class="navega">
         <button class="voltar" type="button" id="voltar">‹ Voltar</button>
@@ -428,7 +486,7 @@
         e: "Victoria Beckham",
         f: "Rainha Letizia",
         g: "Gaby Amarantos" } },
-      { tema: "Calças", titulo: "Qual destas calças você escolheria?", o: {
+      { foto: "calcas", tema: "Calças", titulo: "Qual destas calças você escolheria?", o: {
         a: "Jeans reto de lavagem clara, com a barra dobrada",
         b: "Alfaiataria bege de corte reto, com vinco",
         c: "Pantalona rosa-clara, fluida e leve",
@@ -436,7 +494,7 @@
         e: "Cigarrete metalizada, em jacquard brilhante",
         f: "Alfaiataria cáqui clássica, com cinto e barra italiana",
         g: "Calça preta com babados volumosos de tule nas laterais" } },
-      { tema: "Sapatos", titulo: "Qual destes sapatos você escolheria?", o: {
+      { foto: "sapatos", tema: "Sapatos", titulo: "Qual destes sapatos você escolheria?", o: {
         a: "Tênis branco casual",
         b: "Scarpin nude de salto fino",
         c: "Sapatilha rosa com laço",
@@ -444,7 +502,7 @@
         e: "Bota curta preta de bico fino, com tachas",
         f: "Slingback bege com bico preto e salto bloco",
         g: "Sandália de couro amarrada com cadarço e solado de juta" } },
-      { tema: "Vestidos", titulo: "Qual destes vestidos você escolheria?", o: {
+      { foto: "vestidos", tema: "Vestidos", titulo: "Qual destes vestidos você escolheria?", o: {
         a: "Chemise jeans com cinto",
         b: "Tubinho preto liso, de corte impecável",
         c: "Vestido de renda off-white em camadas",
@@ -452,7 +510,7 @@
         e: "Vestido preto assimétrico com manga branca escultural",
         f: "Vestido cinza de alfaiataria, sem mangas, com cinto",
         g: "Vestido listrado colorido, com rosas aplicadas" } },
-      { tema: "Saias", titulo: "Qual destas saias você escolheria?", o: {
+      { foto: "saias", tema: "Saias", titulo: "Qual destas saias você escolheria?", o: {
         a: "Minissaia jeans com rasgos",
         b: "Saia lápis preta",
         c: "Saia midi rodada, com pregas em tons de rosa",
@@ -460,7 +518,7 @@
         e: "Saia vermelha envelope, com faixa pink e fenda",
         f: "Saia reta amarela, comprimento midi",
         g: "Saia jeans patchwork com botões" } },
-      { tema: "Bolsas", titulo: "Qual destas bolsas você escolheria?", o: {
+      { foto: "bolsas", tema: "Bolsas", titulo: "Qual destas bolsas você escolheria?", o: {
         a: "Mochila de couro caramelo",
         b: "Bolsa de mão estruturada, cor vinho",
         c: "Bolsa saco rosa, fechada com cordão",
@@ -468,7 +526,7 @@
         e: "Bolsa roxa geométrica, com alça de metal",
         f: "Bolsa preta de verniz matelassê",
         g: "Bolsa de macramê colorida, feita à mão" } },
-      { tema: "Acessórios", titulo: "Qual destes acessórios você escolheria?", o: {
+      { foto: "acessorios", tema: "Acessórios", titulo: "Qual destes acessórios você escolheria?", o: {
         a: "Colar longo e fino com pingentes, sobre uma camiseta",
         b: "Brinco grande de esferas douradas, com anel combinando",
         c: "Colares finos em camadas, com pingente de coração",
@@ -514,6 +572,8 @@
       $("titulo").textContent = p.titulo;
       var box = $("opcoes");
       box.innerHTML = "";
+      box.className = "opcoes" + (p.foto ? " fotos" : "");
+      $("dica").textContent = p.foto ? "Toque na peça que você escolheria." : "Escolha a opção que mais combina com você.";
       embaralhar(atual).forEach(function (letra) {
         var b = document.createElement("button");
         b.type = "button";
@@ -521,6 +581,12 @@
         b.setAttribute("aria-pressed", respostas[atual] === letra ? "true" : "false");
         var m = document.createElement("span"); m.className = "marca"; m.setAttribute("aria-hidden", "true");
         var t = document.createElement("span"); t.textContent = p.o[letra];
+        if (p.foto) {
+          var im = document.createElement("img");
+          im.src = "fotos/" + p.foto + "-" + letra + ".jpg"; im.alt = ""; im.loading = "eager"; im.decoding = "async";
+          t.className = "legenda";
+          b.appendChild(im);
+        }
         b.appendChild(m); b.appendChild(t);
         b.addEventListener("click", function () { escolher(letra); });
         box.appendChild(b);
