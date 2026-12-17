@@ -44,7 +44,8 @@
     .carta:nth-child(3) { --r: 14deg; --x: 80px; animation-delay: .31s; }
     .carta { transform: translateX(var(--x)) rotate(var(--r)); }
     @keyframes entra { from { opacity: 0; translate: 0 36px; } to { opacity: 1; translate: 0 0; } }
-    .pendente { position: absolute; z-index: 3; top: -16px; right: 18px; width: 44px; transform-origin: 50% 3%; animation: balanca 3.2s ease-in-out infinite; }
+    .selo-box { position: relative; z-index: 3; }
+    .pendente { position: absolute; top: calc(100% - 4px); right: 22px; width: 40px; transform-origin: 50% 3%; animation: balanca 3.2s ease-in-out infinite; }
     @keyframes balanca { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(7deg); } }
     .kicker { margin: 0; text-align: center; font-size: .74rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
     .abertura h1 { margin: 8px 0 12px; text-align: center; font-size: clamp(2.2rem, 9.6vw, 3.3rem); font-weight: 800; line-height: 1.02; letter-spacing: -.04em; }
@@ -163,19 +164,20 @@
           <p class="logo-nome" aria-hidden="true">C<svg viewBox="0 0 50 82" aria-hidden="true"><path d="M25 30 C 25 16, 32 6, 46 3" fill="none" stroke="#FAF3F3" stroke-width="3" stroke-linecap="round"/><path d="M25 16 L47 32 V80 H3 V32 Z" fill="#CBA86B"/><circle cx="25" cy="33" r="4.4" fill="#3A1A27"/><rect x="12" y="52" width="26" height="5.4" fill="#3A1A27"/><rect x="12" y="62" width="16" height="2.8" fill="#3A1A27"/><rect x="12" y="68.5" width="16" height="2.8" fill="#3A1A27"/></svg>digo</p>
           <p class="logo-sub" aria-hidden="true">de Estilo</p>
         </div>
-        <span class="selo">Teste de estilo</span>
+        <div class="selo-box"><span class="selo">Teste de estilo</span>
+          <svg class="pendente" viewBox="0 0 92 130" aria-hidden="true">
+          <path d="M46 4 C 46 20, 46 30, 46 40" fill="none" stroke="#FAF3F3" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M46 30 L84 56 V126 H8 V56 Z" fill="#CBA86B"/>
+          <circle cx="46" cy="56" r="6" fill="#3A1A27"/>
+          <text x="46" y="110" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="44" fill="#3A1A27">?</text>
+        </svg>
+        </div>
       </div>
 
       <div class="leque" aria-hidden="true">
         <div class="carta"><img src="fotos/saias-c.jpg" alt=""><b>?</b></div>
         <div class="carta"><img src="fotos/vestidos-b.jpg" alt=""><b>?</b></div>
         <div class="carta"><img src="fotos/bolsas-e.jpg" alt=""><b>?</b></div>
-        <svg class="pendente" viewBox="0 0 92 130" aria-hidden="true">
-          <path d="M46 4 C 46 20, 46 30, 46 40" fill="none" stroke="#FAF3F3" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M46 30 L84 56 V126 H8 V56 Z" fill="#CBA86B"/>
-          <circle cx="46" cy="56" r="6" fill="#3A1A27"/>
-          <text x="46" y="110" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="44" fill="#3A1A27">?</text>
-        </svg>
       </div>
 
       <p class="kicker">O Decodificador de Estilo</p>
